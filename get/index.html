@@ -9,7 +9,7 @@
   <script>
     // Ad landing link: sends each visitor to the right store, keeping UTM tags for attribution.
     (function () {
-      var IOS_LIVE = false; // flip to true once the App Store listing is public
+      var IOS_LIVE = true; // App Store listing public since Dec 2026
       var qs = location.search.replace(/^\?/, '');
       var ua = navigator.userAgent || '';
       var isAndroid = /Android/i.test(ua);
@@ -19,7 +19,9 @@
         // Play Store accepts a URL-encoded "referrer" for install attribution.
         dest = 'https://play.google.com/store/apps/details?id=com.ajith.wedzy' + (qs ? '&referrer=' + encodeURIComponent(qs) : '');
       } else if (isIOS && IOS_LIVE) {
-        dest = 'https://apps.apple.com/in/app/id6829027656';
+        // App Store campaign token: ct carries utm_campaign into App Analytics.
+        var m = qs.match(/(?:^|&)utm_campaign=([^&]*)/);
+        dest = 'https://apps.apple.com/app/wedzy/id6829027656' + (m ? '?ct=' + m[1].slice(0, 40) : '');
       } else {
         dest = '/' + (qs ? '?' + qs : '');
       }
