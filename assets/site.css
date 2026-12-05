@@ -56,6 +56,9 @@ img{max-width:100%;display:block}
 /* ── Floating nav pill ── */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,100% - 24px);height:58px;border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 10px 0 22px}
 .brand{display:flex;align-items:center;font-weight:800;font-size:21px;letter-spacing:-.045em;color:var(--ink)}
+.brand img{display:block;height:44px;width:auto}
+.nav .brand{margin-left:-6px}
+footer .brand img,.foot .brand img{height:52px}
 .nav-links{display:flex;gap:4px;margin-left:auto;list-style:none}
 .nav-links a{display:block;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);transition:background .2s,color .2s}
 .nav-links a:hover,.nav-links a[aria-current]{background:var(--invites-bg);color:var(--invites)}
