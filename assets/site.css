@@ -501,3 +501,36 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.025em;line-height:1.08
 .bar-plan{font-size:14px;color:var(--ink-2)}
 @media (max-width:560px){.account-bar{border-radius:20px;padding:12px 14px}}
 .trust{margin-top:18px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+
+/* ── Glassmorphism layer (Dec 2026) ──
+   Frosted, translucent surfaces over the existing pastel ambient blobs. Colours are unchanged:
+   only opacity, blur, edge light and depth. Delete this block to go back to solid cards. */
+:root{
+  --glass-fill:linear-gradient(145deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.38) 100%);
+  --glass-edge:rgba(255,255,255,.75);
+  --glass-depth:0 1px 0 rgba(255,255,255,.95) inset,0 -1px 0 rgba(255,255,255,.35) inset,0 0 0 1px rgba(255,255,255,.25) inset,
+                0 2px 6px rgba(45,40,38,.04),0 18px 44px -14px rgba(124,77,255,.16),0 10px 30px -12px rgba(232,74,111,.12);
+}
+/* richer ambient light for the glass to frost (same palette, two more blobs) */
+.ambient span{opacity:.9;filter:blur(80px)}
+.ambient::before,.ambient::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.32}
+.ambient::before{width:560px;height:560px;background:var(--lilac-mid);top:48%;right:-160px}
+.ambient::after{width:520px;height:520px;background:var(--blush-400);top:8%;left:18%}
+
+.glass,.card,.faq details,.btn-glass:not(.cta .btn-glass){
+  background:var(--glass-fill);
+  -webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);
+  border:1px solid var(--glass-edge);
+  box-shadow:var(--glass-depth);
+}
+/* soft top sheen, like light catching thick glass */
+.card,.faq details{position:relative;isolation:isolate}
+.card::before,.faq details::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%)}
+.plan-card.hot{border-color:var(--invites-bd);box-shadow:var(--glass-depth),0 22px 54px -18px rgba(232,74,111,.38)}
+.card:hover{box-shadow:var(--glass-depth),0 24px 50px -20px rgba(124,77,255,.22)}
+.card{transition:box-shadow .3s}
+@media (max-width:820px){.nav-links{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);border:1px solid var(--glass-edge)}}
+/* the phone mock-up keeps its solid app surfaces */
+.phone .card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:var(--card-shadow)}
+.phone .card::before{display:none}
